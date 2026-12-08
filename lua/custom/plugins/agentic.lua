@@ -65,3 +65,19 @@ map('x', '<leader>as', agentic.add_selection, 'Add selection')
 map('n', '<leader>ad', agentic.add_current_line_diagnostics, 'Add line diagnostics')
 map('n', '<leader>aD', agentic.add_buffer_diagnostics, 'Add buffer diagnostics')
 map('n', '<leader>ax', agentic.stop_generation, 'Stop generation')
+
+local function paste_image_or_text()
+  if require('agentic.ui.clipboard_image').has_image() then
+    local path = require('agentic.ui.clipboard').paste_image()
+    if path then vim.paste({ path }, -1) end
+  else
+    vim.api.nvim_paste(vim.fn.getreg '+', false, -1)
+  end
+end
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'AgenticInput',
+  callback = function(ev)
+    vim.keymap.set('i', '<C-S-v>', paste_image_or_text, { buffer = ev.buf, desc = 'Agentic: paste image or text' })
+  end,
+})
