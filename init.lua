@@ -458,6 +458,7 @@ do
     -- rust_analyzer = {},
     -- ts_ls = {},
 
+    copilot = {},
     stylua = {}, -- Used to format Lua code
 
     lua_ls = {
@@ -573,7 +574,12 @@ do
   require('blink.cmp').setup {
     keymap = {
       preset = 'enter',
-      ['<Tab>'] = { 'select_next', 'fallback' },
+      ['<Tab>'] = {
+        'select_next',
+        function() return require('sidekick').nes_jump_or_apply() end,
+        function() return vim.lsp.inline_completion.get() end,
+        'fallback',
+      },
       ['<S-Tab>'] = { 'select_prev', 'fallback' },
     },
 
