@@ -351,7 +351,7 @@ vim.keymap.set({ 'n', 'i', 't', 'v' }, '<M-w>', function()
   if win_id == vim.api.nvim_get_current_win() then pcall(vim.api.nvim_win_close, 0, true) end
   if filetype == 'floaterm' then vim.fn.execute 'FloatermPrev' end
 end, { noremap = true })
-vim.keymap.set('n', '<leader>D', ':!ri -Force%<cr>', { noremap = true, desc = 'Delete Item' })
+vim.keymap.set('n', '<leader>D', ':!rm -rf %<cr>', { noremap = true, desc = 'Delete Item' })
 vim.keymap.set('n', '<leader>bp', '<cmd>e #<cr>', { noremap = true, desc = 'Open previous buffer' })
 
 -- Tabs
@@ -461,7 +461,6 @@ vim.keymap.set('n', '<S-CR>', 'O<Esc>', { desc = 'New Line Before' })
 --     vim.fn.execute("Telescope file_browser", "silent")
 --   end
 -- end)
-vim.keymap.set('n', '<leader>f', function() vim.lsp.buf.format() end, { desc = '[F]ormat buffer' })
 vim.keymap.set({ 'n', 'v', 't', 'i' }, '<C-z>', function() end, { desc = 'Catch Ctrl Z in neovim' })
 
 vim.keymap.set('x', 'z/', '<C-\\><C-n>`</\\%V', { desc = 'Search forward within visual selection' })

@@ -461,6 +461,10 @@ do
     copilot = {},
     stylua = {}, -- Used to format Lua code
 
+    bashls = {
+      on_init = function(client) client.server_capabilities.documentFormattingProvider = false end,
+    },
+
     lua_ls = {
       on_init = function(client)
         -- formatting handled by stylua via conform, not lua_ls
@@ -502,6 +506,7 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     'ruff',
+    'shuck',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -519,7 +524,7 @@ end
 do
   vim.pack.add { gh 'stevearc/conform.nvim' }
   require('conform').setup {
-    notify_on_error = false,
+    notify_on_error = true,
     format_on_save = function(bufnr)
       local disabled_filetypes = {}
       if disabled_filetypes[vim.bo[bufnr].filetype] then
@@ -541,9 +546,17 @@ do
     default_format_opts = {
       lsp_format = 'fallback',
     },
+    formatters = {
+      shuck = {
+        command = 'shuck',
+        args = { 'format', '-' },
+      },
+    },
     formatters_by_ft = {
       lua = { 'stylua' },
       python = { 'ruff_format', 'ruff_organize_imports' },
+      sh = { 'shuck' },
+      bash = { 'shuck' },
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
     },
   }
