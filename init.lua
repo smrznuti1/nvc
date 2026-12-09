@@ -458,7 +458,6 @@ do
     -- rust_analyzer = {},
     -- ts_ls = {},
 
-    copilot = {},
     stylua = {}, -- Used to format Lua code
 
     bashls = {
@@ -590,7 +589,13 @@ do
       ['<Tab>'] = {
         'select_next',
         function() return require('sidekick').nes_jump_or_apply() end,
-        function() return vim.lsp.inline_completion.get() end,
+        function()
+          local suggestion = require 'copilot.suggestion'
+          if suggestion.is_visible() then
+            suggestion.accept()
+            return true
+          end
+        end,
         'fallback',
       },
       ['<S-Tab>'] = { 'select_prev', 'fallback' },
