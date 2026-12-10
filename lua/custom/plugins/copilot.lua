@@ -6,7 +6,7 @@ vim.pack.add {
 require('copilot').setup {
   panel = { enabled = false },
   suggestion = {
-    auto_trigger = false,
+    auto_trigger = true,
     max_lines = 3,
     keymap = {
       accept_word = '<M-w>',
