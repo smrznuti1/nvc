@@ -9,6 +9,7 @@ require('copilot').setup {
     auto_trigger = true,
     max_lines = 3,
     keymap = {
+      accept = '<C-a>',
       accept_word = '<M-w>',
       accept_line = '<M-j>',
     },
@@ -22,6 +23,4 @@ vim.api.nvim_create_autocmd('User', {
   callback = function(args) vim.b.copilot_suggestion_hidden = args.match == 'BlinkCmpMenuOpen' end,
 })
 
-vim.keymap.set('n', '<Tab>', function()
-  if not require('sidekick').nes_jump_or_apply() then return '<Tab>' end
-end, { expr = true, desc = 'Goto/Apply next edit suggestion' })
+vim.keymap.set('n', '<C-a>', function() require('sidekick').nes_jump_or_apply() end, { desc = 'Goto/Apply next edit suggestion' })
