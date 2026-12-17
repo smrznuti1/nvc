@@ -85,7 +85,13 @@ local function executeShellCommand()
             string.format(
               'FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 --title=%s tmux new -- zsh -ic %s',
               title,
-              (escaped_cmd .. vim.fn.shellescape('; sleep 0.05', false))
+              (
+                escaped_cmd
+                .. vim.fn.shellescape(
+                  '; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
+                  false
+                )
+              )
             )
           )
         end
