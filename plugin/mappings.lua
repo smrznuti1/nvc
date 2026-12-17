@@ -478,3 +478,9 @@ vim.api.nvim_create_user_command('EmptyReg', function(register)
     vim.notify('Cleared - ' .. reg .. ': ' .. vim.fn.getreg(reg))
   end
 end, { nargs = '*', desc = 'Clear Specified Register' })
+
+vim.filetype.add {
+  extension = {
+    rules = 'yaml',
+  },
+}
