@@ -360,15 +360,14 @@ do
 
   ---@diagnostic disable-next-line: duplicate-set-field
   statusline.section_location = function()
+    local terms = #vim.fn['floaterm#buflist#gather']()
+    local term_info = terms > 0 and string.format('T:%d ', terms) or ''
     local mode = vim.fn.mode()
     if mode == 'v' or mode == 'V' or mode == '\22' then
-      local start = vim.fn.line 'v'
-      local finish = vim.fn.line '.'
-      local count = math.abs(finish - start) + 1
-      return string.format('%2d:%-2d [%dL]', vim.fn.line '.', vim.fn.col '.', count)
-    else
-      return '%2l:%-2v'
+      local count = math.abs(vim.fn.line '.' - vim.fn.line 'v') + 1
+      return string.format('%s%2d:%-2d [%dL]', term_info, vim.fn.line '.', vim.fn.col '.', count)
     end
+    return term_info .. '%2l:%-2v'
   end
 end
 
