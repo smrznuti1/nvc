@@ -74,38 +74,26 @@ local function executeShellCommand()
     if input ~= '' then
       local input_processed =
         input:gsub('\\\n', ' '):gsub('\n', '; '):gsub('%s+', ' '):gsub('^%s*(.-)%s*$', '%1')
-      local input_args = input_processed:gsub('([^\\])(&)', '%1\\%2')
-      local escaped_cmd = vim.fn.shellescape(input_args, false)
       local title = '\\ \\ \\ \\ \\ cmd:\\ '
         .. input_processed:sub(1, 100):gsub('[^%w_-]', '_'):sub(0, 50)
         .. '\\ \\ \\ \\ '
+
+      local script = string.format(
+        'print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
+        vim.fn.shellescape(input_processed),
+        input_processed
+      )
       vim.schedule(
         function()
           vim.cmd(
             string.format(
               'FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 --title=%s tmux new -- zsh -ic %s',
               title,
-              (
-                escaped_cmd
-                .. vim.fn.shellescape(
-                  '; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
-                  false
-                )
-              )
+              vim.fn.shellescape(script, false)
             )
           )
         end
       )
-      -- vim.fn.execute(
-      --   ":FloatermNew! --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 --title="
-      --     .. "\\ \\ \\ \\ \\ cmd:\\ "
-      --     .. input:gsub("(?<!\\)([()#%%$])", "\\%1"):gsub(" ", "\\ ")
-      --     .. "\\ \\ \\ \\ "
-      --     .. " "
-      --     .. input:gsub("(?<!\\)([()#%%$])", "\\%1")
-      --     .. " ; exit"
-      -- )
-      -- execute_command is a simple script containing only zsh -i -c $@
       vim.fn.histadd('debug', input)
     else
       vim.fn.execute ':FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 tmux'
@@ -115,26 +103,6 @@ local function executeShellCommand()
       if ok then vim.defer_fn(function() zen.zoom() end, 10) end
     end
   end)
-  --
-  -- vim.ui.input(
-  --   { prompt = "Command: ", completion = "customlist,v:lua.CustomCompletion" },
-  --   function(input)
-  --     if input == nil then
-  --       return
-  --     end
-  --     if input ~= "" then
-  --       vim.fn.execute(
-  --         ":FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 ZDOTDIR=$HOME zsh -i -c '"
-  --           .. input:gsub("\\([ ()%%#$])", "\\%1"):gsub("'", '"')
-  --           .. "'"
-  --       )
-  --     else
-  --       vim.fn.execute(
-  --         ":FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0"
-  --       )
-  --     end
-  --   end
-  -- )
 end
 
 local function change_cwd_to_terminal_path()
