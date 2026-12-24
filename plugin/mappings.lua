@@ -57,12 +57,57 @@ function CustomCompletion(_, cmd_line, _)
   end, completions)
 end
 
+local function zsh_history()
+  local ok, lines = pcall(vim.fn.readfile, vim.env.HISTFILE or vim.fn.expand '~/.zsh_history')
+  if not ok then return {} end
+  local commands, pending = {}, nil
+  for _, line in ipairs(lines) do
+    local text = pending and (pending .. ' ' .. line) or line:gsub('^: %d+:%d+;', '')
+    if text:sub(-1) == '\\' then
+      pending = text:sub(1, -2)
+    else
+      pending = nil
+      table.insert(commands, text)
+    end
+  end
+  return vim.list.unique(vim.fn.reverse(commands))
+end
+
+local function set_input_text(win, text)
+  vim.api.nvim_buf_set_lines(win.buf, 0, -1, false, { text })
+  vim.api.nvim_win_set_cursor(win.win, { 1, #text })
+end
+
+local function zsh_history_keys()
+  local entries, idx = zsh_history(), 0
+  local function step(delta)
+    return function(win)
+      idx = math.max(0, math.min(#entries, idx + delta))
+      set_input_text(win, entries[idx] or '')
+    end
+  end
+  local function search(win)
+    vim.ui.select(entries, { prompt = 'zsh history' }, function(choice)
+      if not (choice and win:valid()) then return end
+      vim.api.nvim_set_current_win(win.win)
+      set_input_text(win, choice)
+      vim.cmd.startinsert { bang = true }
+    end)
+  end
+  return {
+    i_up = { '<up>', step(1), mode = { 'i', 'n' } },
+    i_down = { '<down>', step(-1), mode = { 'i', 'n' } },
+    i_ctrl_r = { '<c-r>', search, mode = { 'i', 'n' } },
+  }
+end
+
 local function executeShellCommand()
   local opts = {
     prompt = 'Command::',
     completion = 'customlist,v:lua.CustomCompletion',
     icon_pos = false,
     prompt_pos = 'title',
+    win = { keys = zsh_history_keys() },
   }
   vim.ui.input(opts, function(input)
     local win = require('snacks.input').input(opts, function() end) or nil
@@ -94,7 +139,6 @@ local function executeShellCommand()
           )
         end
       )
-      vim.fn.histadd('debug', input)
     else
       vim.fn.execute ':FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 tmux'
     end
