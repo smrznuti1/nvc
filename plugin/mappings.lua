@@ -79,11 +79,17 @@ local function set_input_text(win, text)
 end
 
 local function zsh_history_keys()
-  local entries, idx = zsh_history(), 0
+  local entries, idx, prefix = zsh_history(), 0, ''
   local function step(delta)
     return function(win)
-      idx = math.max(0, math.min(#entries, idx + delta))
-      set_input_text(win, entries[idx] or '')
+      if idx == 0 then prefix = win:text() end
+      local i = idx + delta
+      while entries[i] and not vim.startswith(entries[i], prefix) do
+        i = i + delta
+      end
+      if i > #entries then return end
+      idx = math.max(i, 0)
+      set_input_text(win, entries[idx] or prefix)
     end
   end
   local function search(win)
@@ -91,6 +97,7 @@ local function zsh_history_keys()
       if not (choice and win:valid()) then return end
       vim.api.nvim_set_current_win(win.win)
       set_input_text(win, choice)
+      idx = 0
       vim.cmd.startinsert { bang = true }
     end)
   end
@@ -98,6 +105,14 @@ local function zsh_history_keys()
     i_up = { '<up>', step(1), mode = { 'i', 'n' } },
     i_down = { '<down>', step(-1), mode = { 'i', 'n' } },
     i_ctrl_r = { '<c-r>', search, mode = { 'i', 'n' } },
+    c_c = {
+      '<c-c>',
+      function(win)
+        set_input_text(win, '')
+        idx = 0
+      end,
+      mode = { 'i', 'n' },
+    },
   }
 end
 
