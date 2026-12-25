@@ -360,7 +360,8 @@ do
 
   ---@diagnostic disable-next-line: duplicate-set-field
   statusline.section_location = function()
-    local terms = #vim.fn['floaterm#buflist#gather']()
+    local ok, list = pcall(vim.fn['floaterm#buflist#gather'])
+    local terms = ok and #list or 0
     local term_info = terms > 0 and string.format('T:%d ', terms) or ''
     local mode = vim.fn.mode()
     if mode == 'v' or mode == 'V' or mode == '\22' then

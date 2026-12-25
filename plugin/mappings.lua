@@ -404,7 +404,7 @@ vim.keymap.set(
 )
 vim.keymap.set({ 'n', 't', 'i' }, '<M-b>', function()
   exit_zen_if_active()
-  vim.fn.execute 'OpenDdgr'
+  require('codecompanion').toggle()
 end, { noremap = true, silent = true })
 
 -- Terminal & Navigation
