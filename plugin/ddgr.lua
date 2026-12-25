@@ -39,7 +39,8 @@ function Ddgr:openWindow()
   if not self.buf or not vim.api.nvim_buf_is_valid(self.buf) then
     self.buf = vim.api.nvim_create_buf(false, true)
     self.win = vim.api.nvim_open_win(self.buf, true, self.opts)
-    vim.fn.jobstart('ddgr --noua', { term = true })
+    -- vim.fn.jobstart('ddgr --noua', { term = true })
+    vim.fn.jobstart('cd /home/filip/tmp; copilot', { term = true })
   else
     self.win = vim.api.nvim_open_win(self.buf, true, self.opts)
   end
