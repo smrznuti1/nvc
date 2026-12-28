@@ -1,4 +1,7 @@
-vim.pack.add { 'https://github.com/olimorris/codecompanion.nvim' }
+vim.pack.add {
+  'https://github.com/olimorris/codecompanion.nvim',
+  'https://github.com/HakonHarnes/img-clip.nvim',
+}
 
 require('codecompanion').setup {
   rules = {
@@ -54,4 +57,37 @@ end
 vim.api.nvim_create_autocmd('WinEnter', {
   desc = 'Draw the focused one of chat and floaterm on top',
   callback = vim.schedule_wrap(restack_chat),
+})
+
+require('img-clip').setup {
+  filetypes = {
+    codecompanion = {
+      dir_path = vim.fn.stdpath 'cache' .. '/img-clip',
+      prompt_for_file_name = false,
+      template = '[Image]($FILE_PATH)',
+      use_absolute_path = true,
+    },
+  },
+}
+
+local function paste_image_or_text()
+  local types = table.concat(vim.fn.systemlist { 'wl-paste', '--list-types' }, ' ')
+  if types:find('image/', 1, true) then
+    require('img-clip').paste_image()
+  else
+    vim.api.nvim_paste(vim.fn.getreg '+', false, -1)
+  end
+end
+
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'Paste clipboard images into the chat as attachments',
+  pattern = 'codecompanion',
+  callback = function(ev)
+    vim.keymap.set(
+      'i',
+      '<C-S-v>',
+      paste_image_or_text,
+      { buffer = ev.buf, desc = 'CodeCompanion: paste image or text' }
+    )
+  end,
 })
