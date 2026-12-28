@@ -162,6 +162,8 @@ do
   -- Minimal number of screen lines to keep above and below the cursor.
   vim.o.scrolloff = 10
 
+  vim.o.winbar = ' %t%( %m%r%) '
+
   -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
   -- instead raise a dialog asking if you wish to save the current file(s)
   -- See `:help 'confirm'`
@@ -406,7 +408,15 @@ do
   }
 
   local statusline = require 'mini.statusline'
-  statusline.setup { use_icons = vim.g.have_nerd_font }
+  statusline.setup {
+    use_icons = vim.g.have_nerd_font,
+    content = {
+      inactive = function() return '%#MiniStatuslineInactive#%=' end,
+    },
+  }
+
+  ---@diagnostic disable-next-line: duplicate-set-field
+  statusline.section_filename = function() return '' end
 
   ---@diagnostic disable-next-line: duplicate-set-field
   statusline.section_location = function()
