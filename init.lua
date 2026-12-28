@@ -162,7 +162,7 @@ do
   -- Minimal number of screen lines to keep above and below the cursor.
   vim.o.scrolloff = 10
 
-  vim.o.winbar = ' %t%( %m%r%) '
+  vim.o.winbar = ' %t%( %m%r%) %#MiniStatuslineInactive#'
 
   -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
   -- instead raise a dialog asking if you wish to save the current file(s)
