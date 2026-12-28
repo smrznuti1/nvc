@@ -133,7 +133,7 @@ local function executeShellCommand()
     local closed = exit_zen_if_active()
     if input ~= '' then
       local input_processed =
-        input:gsub('\\\n', ' '):gsub('\n', '; '):gsub('%s+', ' '):gsub('^%s*(.-)%s*$', '%1')
+        vim.trim(input):gsub('\\\n', ' '):gsub('%s*\n%s*', '; '):gsub('%s+', ' ')
       local title = '\\ \\ \\ \\ \\ cmd:\\ '
         .. input_processed:sub(1, 100):gsub('[^%w_-]', '_'):sub(0, 50)
         .. '\\ \\ \\ \\ '
