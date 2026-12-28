@@ -36,3 +36,11 @@ require('codecompanion').setup {
     },
   },
 }
+
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'CodeCompanionChatOpened',
+  desc = 'Stack the chat float on the same level as floaterm',
+  callback = function(event)
+    vim.api.nvim_win_set_config(vim.fn.bufwinid(event.data.bufnr), { zindex = 50 })
+  end,
+})
