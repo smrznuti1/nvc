@@ -37,10 +37,21 @@ require('codecompanion').setup {
   },
 }
 
-vim.api.nvim_create_autocmd('User', {
-  pattern = 'CodeCompanionChatOpened',
-  desc = 'Stack the chat float on the same level as floaterm',
-  callback = function(event)
-    vim.api.nvim_win_set_config(vim.fn.bufwinid(event.data.bufnr), { zindex = 50 })
-  end,
+local zindex = { behind_floaterm = 45, front = 50 }
+
+local function restack_chat()
+  local chat = require('codecompanion').last_chat()
+  if not (chat and chat.ui:is_visible()) then return end
+
+  local chat_win = chat.ui.winnr
+  if vim.api.nvim_get_current_win() == chat_win then
+    vim.api.nvim_win_set_config(chat_win, { zindex = zindex.front })
+  elseif vim.bo.filetype == 'floaterm' then
+    vim.api.nvim_win_set_config(chat_win, { zindex = zindex.behind_floaterm })
+  end
+end
+
+vim.api.nvim_create_autocmd('WinEnter', {
+  desc = 'Draw the focused one of chat and floaterm on top',
+  callback = vim.schedule_wrap(restack_chat),
 })

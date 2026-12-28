@@ -404,7 +404,14 @@ vim.keymap.set(
 )
 vim.keymap.set({ 'n', 't', 'i' }, '<M-b>', function()
   exit_zen_if_active()
-  require('codecompanion').toggle()
+  local codecompanion = require 'codecompanion'
+  local chat = codecompanion.last_chat()
+  local floaterm_focused = vim.bo.filetype == 'floaterm'
+  if floaterm_focused and chat and chat.ui:is_visible() then
+    vim.api.nvim_set_current_win(chat.ui.winnr)
+  else
+    codecompanion.toggle()
+  end
 end, { noremap = true, silent = true })
 
 -- Terminal & Navigation
