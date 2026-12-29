@@ -147,7 +147,7 @@ local function executeShellCommand()
         function()
           vim.cmd(
             string.format(
-              'FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 --title=%s tmux new -- zsh -ic %s',
+              'FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=never --title=%s tmux new -- zsh -ic %s',
               title,
               vim.fn.shellescape(script, false)
             )
@@ -155,7 +155,7 @@ local function executeShellCommand()
         end
       )
     else
-      vim.fn.execute ':FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 tmux'
+      vim.fn.execute ':FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=never tmux'
     end
     if closed then
       local ok, zen = pcall(require, 'snacks.zen')
@@ -208,13 +208,13 @@ vim.api.nvim_create_user_command('Command', function(input)
     local title = input.args:sub(1, 30):gsub('[^%w_-]', '_')
     vim.cmd(
       string.format(
-        'FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0 --title=%s zsh -ic %s',
+        'FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=never --title=%s zsh -ic %s',
         title,
         escaped_cmd
       )
     )
   else
-    vim.fn.execute ':FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=0'
+    vim.fn.execute ':FloatermNew --height=0.5 --width=0.8 --wintype=float --name=cmd --position=bottom --autoclose=never'
   end
 end, { nargs = '*', complete = 'customlist,v:lua.CompletionForRun' })
 -- vim.keymap.set("c", "<Esc>", "<C-f>", {})
