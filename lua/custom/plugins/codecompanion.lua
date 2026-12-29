@@ -20,6 +20,9 @@ require('codecompanion').setup {
               '--allow-all-tools',
               '--allow-all-paths',
               '--allow-all-urls',
+              '--deny-tool=shell(git push:*)',
+              '--deny-tool=shell(git merge:*)',
+              '--deny-tool=shell(gh pr merge:*)',
             },
           },
         })

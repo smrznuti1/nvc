@@ -40,7 +40,7 @@ function Ddgr:openWindow()
     self.buf = vim.api.nvim_create_buf(false, true)
     self.win = vim.api.nvim_open_win(self.buf, true, self.opts)
     -- vim.fn.jobstart('ddgr --noua', { term = true })
-    vim.fn.jobstart('cd /home/filip/tmp; copilot --allow-tool=read --allow-tool=shell --allow-all-paths --allow-all-urls', { term = true })
+    vim.fn.jobstart({ 'zsh', '-ic', 'cpt' }, { term = true })
   else
     self.win = vim.api.nvim_open_win(self.buf, true, self.opts)
   end
