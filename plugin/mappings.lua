@@ -341,7 +341,7 @@ vim.keymap.set(
   vim.diagnostic.open_float,
   { desc = 'Float Diagnostic', noremap = true }
 )
-vim.keymap.set({ 'n' }, '<leader>lR', '<cmd>LspRestart<cr>', { silent = true, noremap = true })
+vim.keymap.set({ 'n' }, '<leader>lR', '<cmd>lsp restart<cr>', { silent = true, noremap = true })
 vim.keymap.set({ 'n', 'v' }, '<leader>lr', function()
   -- local new_name = vim.fn.input({ prompt = "New name: " })
   -- vim.lsp.buf.rename(new_name)
