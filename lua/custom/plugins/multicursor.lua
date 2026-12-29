@@ -49,6 +49,11 @@ vim.keymap.set('v', 'I', mc.insertVisual)
 vim.keymap.set('v', 'A', mc.appendVisual)
 vim.keymap.set('v', 'M', mc.matchCursors)
 
+mc.addKeymapLayer(function(set)
+  set({ 'o', 'x' }, 'i', 'i')
+  set({ 'o', 'x' }, 'a', 'a')
+end)
+
 vim.api.nvim_set_hl(0, 'MultiCursorCursor', { link = 'Cursor' })
 vim.api.nvim_set_hl(0, 'MultiCursorVisual', { link = 'Visual' })
 vim.api.nvim_set_hl(0, 'MultiCursorDisabledCursor', { link = 'Visual' })
