@@ -18,6 +18,8 @@ require('codecompanion').setup {
               '--stdio',
               '--no-custom-instructions',
               '--allow-all-tools',
+              '--allow-all-paths',
+              '--allow-all-urls',
             },
           },
         })
