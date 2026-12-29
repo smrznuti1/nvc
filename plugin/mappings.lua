@@ -93,7 +93,13 @@ local function zsh_history_keys()
     end
   end
   local function search(win)
-    vim.ui.select(entries, { prompt = 'zsh history' }, function(choice)
+    vim.ui.select(entries, {
+      prompt = 'zsh history',
+      snacks = {
+        matcher = { sort_empty = true },
+        sort = { fields = { 'score:desc', 'idx' } },
+      },
+    }, function(choice)
       if not (choice and win:valid()) then return end
       vim.api.nvim_set_current_win(win.win)
       set_input_text(win, choice)
