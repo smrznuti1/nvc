@@ -534,7 +534,7 @@ vim.filetype.add {
 }
 
 local function ResizeWindowForFocus()
-  if vim.fn.win_gettype() ~= '' or vim.bo.buftype ~= '' then return end
+  if vim.fn.win_gettype() ~= '' then return end
   local cur = vim.fn.winnr()
   local function target(a, b, total)
     local has_neighbour = vim.fn.winnr(a) ~= cur or vim.fn.winnr(b) ~= cur
