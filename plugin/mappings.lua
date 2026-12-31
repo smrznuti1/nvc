@@ -531,18 +531,24 @@ vim.filetype.add {
   },
 }
 
-vim.keymap.set('n', '<C-w>M', function()
-  local win = vim.api.nvim_get_current_win()
+local function ResizeWindowForFocus()
+  if vim.fn.win_gettype() ~= '' or vim.bo.buftype ~= '' then return end
   local cur = vim.fn.winnr()
-  local function has_neighbour(a, b) return vim.fn.winnr(a) ~= cur or vim.fn.winnr(b) ~= cur end
-  if has_neighbour('h', 'l') then
-    vim.api.nvim_win_set_config(win, {
-      width = math.floor(vim.o.columns * 0.7),
-    })
+  local function target(a, b, total)
+    local has_neighbour = vim.fn.winnr(a) ~= cur or vim.fn.winnr(b) ~= cur
+    return has_neighbour and math.floor(total * 0.7) or -1
   end
-  if has_neighbour('j', 'k') then
-    vim.api.nvim_win_set_config(win, {
-      height = math.floor(vim.o.lines * 0.7),
-    })
-  end
-end, { desc = 'Resize to 70% of the width and height' })
+  vim.api.nvim_win_resize(0, target('h', 'l', vim.o.columns), target('j', 'k', vim.o.lines))
+end
+
+vim.keymap.set(
+  'n',
+  '<C-w>M',
+  ResizeWindowForFocus,
+  { desc = 'Resize to 70% of the width and height' }
+)
+
+vim.api.nvim_create_autocmd('WinEnter', {
+  group = vim.api.nvim_create_augroup('ResizeWindowForFocus', { clear = true }),
+  callback = ResizeWindowForFocus,
+})
