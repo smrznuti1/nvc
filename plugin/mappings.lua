@@ -144,10 +144,11 @@ local function executeShellCommand()
         .. input_processed:sub(1, 100):gsub('[^%w_-]', '_'):sub(0, 50)
         .. '\\ \\ \\ \\ '
 
+      local escaped_input = vim.fn.shellescape(input_processed)
       local script = string.format(
-        'print "%s\\n\\n"; print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
-        input_processed,
-        vim.fn.shellescape(input_processed),
+        'print -rl -- %s "" ""; print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
+        escaped_input,
+        escaped_input,
         input_processed
       )
       vim.schedule(
