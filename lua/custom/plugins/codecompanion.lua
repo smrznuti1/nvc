@@ -9,21 +9,13 @@ require('codecompanion').setup {
   },
   adapters = {
     acp = {
-      copilot_acp = function()
-        return require('codecompanion.adapters').extend('copilot_acp', {
-          commands = {
-            default = {
-              'copilot',
-              '--acp',
-              '--stdio',
-              '--no-custom-instructions',
-              '--allow-all-tools',
-              '--allow-all-paths',
-              '--allow-all-urls',
-              '--deny-tool=shell(git push:*)',
-              '--deny-tool=shell(git merge:*)',
-              '--deny-tool=shell(gh pr merge:*)',
-            },
+      claude_clean = function()
+        return require('codecompanion.adapters').extend('claude_code', {
+          name = 'claude_clean',
+          formatted_name = 'Claude Clean',
+          env = {
+            CLAUDE_CODE_SAFE_MODE = '1',
+            CLAUDE_CODE_DISABLE_AUTO_MEMORY = '1',
           },
         })
       end,
@@ -31,7 +23,7 @@ require('codecompanion').setup {
   },
   interactions = {
     chat = {
-      adapter = 'copilot_acp',
+      adapter = 'claude_clean',
     },
   },
   display = {
