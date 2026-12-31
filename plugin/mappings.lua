@@ -535,14 +535,11 @@ vim.filetype.add {
 
 local function ResizeWindowForFocus()
   if vim.fn.win_gettype() ~= '' then return end
-  local cur = vim.fn.winnr()
-  local function target(a, b, total)
-    local has_neighbour = vim.fn.winnr(a) ~= cur or vim.fn.winnr(b) ~= cur
-    return has_neighbour and math.floor(total * 0.7) or -1
-  end
-  local width, height = target('h', 'l', vim.o.columns), target('j', 'k', vim.o.lines)
-  if width == -1 and height == -1 then return end
-  vim.api.nvim_win_resize(0, width, height)
+  local winwidth, winheight = vim.o.winwidth, vim.o.winheight
+  vim.o.winwidth = math.floor(vim.o.columns * 0.7)
+  vim.o.winheight = math.floor(vim.o.lines * 0.7)
+  vim.cmd.wincmd '='
+  vim.o.winwidth, vim.o.winheight = winwidth, winheight
 end
 
 vim.keymap.set(
