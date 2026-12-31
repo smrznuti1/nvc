@@ -64,7 +64,7 @@ local function zsh_history()
   for _, line in ipairs(lines) do
     local text = pending and (pending .. ' ' .. line) or line:gsub('^: %d+:%d+;', '')
     if text:sub(-1) == '\\' then
-      pending = text:sub(1, -2)
+      pending = text:gsub('%s*\\+$', '')
     else
       pending = nil
       table.insert(commands, text)
@@ -139,7 +139,7 @@ local function executeShellCommand()
     local closed = exit_zen_if_active()
     if input ~= '' then
       local input_processed =
-        vim.trim(input):gsub('\\\n', ' '):gsub('%s*\n%s*', '; '):gsub('%s+', ' ')
+        vim.trim(input):gsub('\\[ \t]*\n', ' '):gsub('%s*\n%s*', '; '):gsub('%s+', ' ')
       local title = '\\ \\ \\ \\ \\ cmd:\\ '
         .. input_processed:sub(1, 100):gsub('[^%w_-]', '_'):sub(0, 50)
         .. '\\ \\ \\ \\ '
