@@ -91,6 +91,7 @@ local function find_lsp_root_dir(file_path)
 end
 
 local function set_path()
+  if vim.bo.buftype ~= '' then return end
   local file_path = vim.fn.expand '%:p:h'
   local git_root = find_git_root(file_path)
   local lsp_root = find_lsp_root_dir(file_path)
@@ -99,23 +100,16 @@ local function set_path()
       and lsp_root
     or git_root
 
-  -- if lsp_root then
-  --   vim.cmd("silent! lcd " .. lsp_root)
-  -- elseif git_root then
-  --   vim.cmd("silent! lcd " .. git_root)
-  if max_path then
-    vim.cmd('silent! lcd ' .. max_path)
-  else
-    vim.cmd('silent! lcd ' .. file_path)
-  end
+  vim.cmd.lcd {
+    args = { max_path or file_path },
+    magic = { file = false, bar = false },
+    mods = { emsg_silent = true },
+  }
 end
 
 vim.api.nvim_create_autocmd('BufEnter', {
   pattern = '*',
-  callback = function()
-    if vim.bo.buftype ~= '' then return end
-    vim.defer_fn(set_path, 500)
-  end,
+  callback = function() vim.defer_fn(set_path, 500) end,
 })
 
 vim.api.nvim_create_autocmd('BufEnter', {
