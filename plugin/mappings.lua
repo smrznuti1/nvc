@@ -538,7 +538,9 @@ local function ResizeWindowForFocus()
     local has_neighbour = vim.fn.winnr(a) ~= cur or vim.fn.winnr(b) ~= cur
     return has_neighbour and math.floor(total * 0.7) or -1
   end
-  vim.api.nvim_win_resize(0, target('h', 'l', vim.o.columns), target('j', 'k', vim.o.lines))
+  local width, height = target('h', 'l', vim.o.columns), target('j', 'k', vim.o.lines)
+  if width == -1 and height == -1 then return end
+  vim.api.nvim_win_resize(0, width, height)
 end
 
 vim.keymap.set(
@@ -548,7 +550,7 @@ vim.keymap.set(
   { desc = 'Resize to 70% of the width and height' }
 )
 
-vim.api.nvim_create_autocmd('WinEnter', {
+vim.api.nvim_create_autocmd({ 'WinEnter', 'BufWinEnter' }, {
   group = vim.api.nvim_create_augroup('ResizeWindowForFocus', { clear = true }),
   callback = ResizeWindowForFocus,
 })
