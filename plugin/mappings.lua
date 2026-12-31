@@ -531,14 +531,18 @@ vim.filetype.add {
   },
 }
 
-vim.keymap.set(
-  'n',
-  '<C-w>L',
-  function() vim.fn.execute('vertical resize' .. math.floor(vim.o.columns * 0.7)) end,
-  { desc = 'Resize to 70% of the width' }
-)
-
 vim.keymap.set('n', '<C-w>M', function()
-  vim.fn.execute('vertical resize' .. math.floor(vim.o.columns * 0.7))
-  vim.fn.execute('horizontal resize' .. math.floor(vim.o.lines * 0.7))
-end, { desc = 'Resize to 70% of the width' })
+  local win = vim.api.nvim_get_current_win()
+  local cur = vim.fn.winnr()
+  local function has_neighbour(a, b) return vim.fn.winnr(a) ~= cur or vim.fn.winnr(b) ~= cur end
+  if has_neighbour('h', 'l') then
+    vim.api.nvim_win_set_config(win, {
+      width = math.floor(vim.o.columns * 0.7),
+    })
+  end
+  if has_neighbour('j', 'k') then
+    vim.api.nvim_win_set_config(win, {
+      height = math.floor(vim.o.lines * 0.7),
+    })
+  end
+end, { desc = 'Resize to 70% of the width and height' })
