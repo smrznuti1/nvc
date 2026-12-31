@@ -145,7 +145,8 @@ local function executeShellCommand()
         .. '\\ \\ \\ \\ '
 
       local script = string.format(
-        'print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
+        'print "%s\\n\\n"; print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
+        input_processed,
         vim.fn.shellescape(input_processed),
         input_processed
       )
