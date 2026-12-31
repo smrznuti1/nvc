@@ -146,7 +146,7 @@ local function executeShellCommand()
 
       local escaped_input = vim.fn.shellescape(input_processed)
       local script = string.format(
-        'print -rl -- %s "" ""; print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
+        'print -rl -- %s --- "" ""; print -rs -- %s; fc -AI; %s; printf "\\n\\n\\n----------------------------------\\n"; zsh -i',
         escaped_input,
         escaped_input,
         input_processed
